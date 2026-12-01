@@ -12,21 +12,46 @@ type S = {
   remove: (id: string) => Promise<void>;
 };
 
-const persist = (items: Item[]) => AsyncStorage.setItem(KEY, JSON.stringify(items)).catch(() => {});
+function isItem(value: unknown): value is Item {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === 'string'
+    && typeof item.name === 'string'
+    && typeof item.uri === 'string'
+    && typeof item.size === 'number'
+    && Number.isFinite(item.size)
+    && typeof item.pages === 'number'
+    && Number.isFinite(item.pages)
+    && typeof item.createdAt === 'number'
+    && Number.isFinite(item.createdAt);
+}
+
+const persist = (items: Item[]) => AsyncStorage.setItem(KEY, JSON.stringify(items));
 
 export const useLibrary = create<S>((set, get) => ({
   items: [],
   load: async () => {
-    try { set({ items: JSON.parse((await AsyncStorage.getItem(KEY)) || '[]') }); } catch {}
+    const stored = await AsyncStorage.getItem(KEY);
+    if (stored === null) {
+      set({ items: [] });
+      return;
+    }
+    const parsed: unknown = JSON.parse(stored);
+    if (!Array.isArray(parsed)) throw new Error('The saved PDF library has an invalid format.');
+    const items = parsed.filter(isItem);
+    if (items.length !== parsed.length) throw new Error('The saved PDF library contains invalid entries.');
+    set({ items });
   },
   add: async (i) => {
     const items = [{ ...i, id: String(Date.now()), createdAt: Date.now() }, ...get().items];
-    set({ items }); await persist(items);
+    await persist(items);
+    set({ items });
   },
   remove: async (id) => {
     const it = get().items.find((x) => x.id === id);
-    if (it) await FileSystem.deleteAsync(it.uri, { idempotent: true }).catch(() => {});
+    if (it) await FileSystem.deleteAsync(it.uri, { idempotent: true });
     const items = get().items.filter((x) => x.id !== id);
-    set({ items }); await persist(items);
+    await persist(items);
+    set({ items });
   },
 }));
