@@ -13,8 +13,8 @@ import { useLibrary } from '../store/library';
 import { useTheme, font, palette, radius } from '../theme/tokens';
 
 const KINDS = {
-  word: { title: 'Word to PDF', sub: '.docx files', icon: 'document-text', color: palette.blue, exts: ['docx'] },
-  ppt: { title: 'PowerPoint to PDF', sub: '.pptx files, one slide per page', icon: 'easel', color: palette.amber, exts: ['pptx'] },
+  word: { title: 'Word to PDF', sub: '.doc and .docx files', icon: 'document-text', color: palette.blue, exts: ['doc', 'docx'] },
+  ppt: { title: 'PowerPoint to PDF', sub: '.ppt and .pptx files', icon: 'easel', color: palette.amber, exts: ['ppt', 'pptx'] },
   excel: { title: 'Excel to PDF', sub: '.xlsx, .xls and .csv files', icon: 'grid', color: palette.teal, exts: ['xlsx', 'xls', 'csv'] },
 } as const;
 type Kind = keyof typeof KINDS;
@@ -86,7 +86,7 @@ export default function Office() {
         <ScreenHeader title="Office to PDF" onBack={() => router.back()} />
         {(Object.keys(KINDS) as Kind[]).map((item) => (
           <PressableScale key={item} disabled={!!busy} style={[styles.row, { backgroundColor: t.card, borderColor: t.line }]} onPress={() => void pick(item)}>
-            <View style={[styles.chip, { backgroundColor: KINDS[item].color }]}><Ionicons name={KINDS[item].icon as any} size={22} color={palette.ink} /></View>
+            <View style={[styles.chip, { backgroundColor: KINDS[item].color }]}><Ionicons name={KINDS[item].icon} size={22} color={palette.ink} /></View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: font.bold, fontSize: 16, color: t.text }}>{KINDS[item].title}</Text>
               <Text style={{ fontFamily: font.medium, fontSize: 13, color: t.muted }}>{KINDS[item].sub}</Text>
