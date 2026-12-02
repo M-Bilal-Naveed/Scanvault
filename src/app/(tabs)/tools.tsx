@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, type ComponentProps } from 'react';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +8,9 @@ import { PressableScale } from '../../components/PressableScale';
 import { mergePdfs } from '../../services/pdf';
 import { useLibrary } from '../../store/library';
 import { useTheme, font, palette, radius } from '../../theme/tokens';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+type Tool = { title: string; sub: string; icon: IconName; color: string; go: () => void };
 
 export default function Tools() {
   const t = useTheme();
@@ -35,11 +38,12 @@ export default function Tools() {
     }
   };
 
-  const tools = [
+  const tools: Tool[] = [
     { title: 'Images to PDF', sub: 'Camera or gallery', icon: 'images', color: palette.blue, go: () => router.push('/scan') },
-    { title: 'Word to PDF', sub: '.docx files', icon: 'document-text', color: palette.teal, go: () => router.push({ pathname: '/office', params: { kind: 'word' } }) },
-    { title: 'PowerPoint to PDF', sub: '.pptx files', icon: 'easel', color: palette.amber, go: () => router.push({ pathname: '/office', params: { kind: 'ppt' } }) },
-    { title: 'Excel to PDF', sub: '.xlsx, .xls, .csv', icon: 'grid', color: palette.violet, go: () => router.push({ pathname: '/office', params: { kind: 'excel' } }) },
+    { title: 'Word to PDF', sub: '.doc and .docx files', icon: 'document-text', color: palette.teal, go: () => router.push({ pathname: '/office', params: { kind: 'word' } }) },
+    { title: 'PowerPoint to PDF', sub: '.ppt and .pptx files', icon: 'easel', color: palette.amber, go: () => router.push({ pathname: '/office', params: { kind: 'ppt' } }) },
+    { title: 'Excel to PDF', sub: '.xlsx, .xls and .csv', icon: 'grid', color: palette.violet, go: () => router.push({ pathname: '/office', params: { kind: 'excel' } }) },
+    { title: 'Image to text', sub: 'Select and copy text', icon: 'scan-outline', color: palette.teal, go: () => router.push('/ocr') },
     { title: 'Merge PDFs', sub: 'Combine 2 or more', icon: 'git-merge', color: palette.blue, go: merge },
   ];
 
@@ -49,7 +53,7 @@ export default function Tools() {
         <Text style={[styles.h, { color: t.text }]}>Tools</Text>
         {tools.map((x) => (
           <PressableScale key={x.title} disabled={busy} style={[styles.row, { backgroundColor: t.card, borderColor: t.line }]} onPress={x.go}>
-            <View style={[styles.chip, { backgroundColor: x.color }]}><Ionicons name={x.icon as any} size={22} color={palette.ink} /></View>
+            <View style={[styles.chip, { backgroundColor: x.color }]}><Ionicons name={x.icon} size={22} color={palette.ink} /></View>
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: font.bold, fontSize: 16, color: t.text }}>{x.title}</Text>
               <Text style={{ fontFamily: font.medium, fontSize: 13, color: t.muted }}>{x.sub}</Text>
