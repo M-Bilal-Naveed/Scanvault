@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Image, Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
 import { useRouter } from 'expo-router';
@@ -9,7 +9,6 @@ import { PressableScale } from '../components/PressableScale';
 import { assertInternetAvailable, confirmExternalUpload } from '../services/online';
 import { recognizeImageTextOnline } from '../services/online-ocr';
 import { getProviderKey } from '../services/provider-keys';
-import { recognizeImageText } from '../services/text-recognition';
 import { useTheme, font, palette, radius } from '../theme/tokens';
 
 export default function Ocr() {
@@ -19,13 +18,20 @@ export default function Ocr() {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [needsApiKey, setNeedsApiKey] = useState(false);
 
   const run = async (camera: boolean) => {
     if (busy) return;
     setBusy(true);
     setError('');
-    let nativeFailure = '';
+    setNeedsApiKey(false);
     try {
+      if (!(await getProviderKey('ocr'))?.trim()) {
+        setNeedsApiKey(true);
+        setError('Add a free OCR.space API key in Settings before using image-to-text.');
+        return;
+      }
+
       const opts: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1 };
       const result = camera
         ? await ImagePicker.launchCameraAsync(opts)
@@ -35,25 +41,7 @@ export default function Ocr() {
       const imageUri = result.assets[0].uri;
       setUri(imageUri);
       setText('');
-      if (Platform.OS !== 'web') {
-        try {
-          const recognized = await recognizeImageText(imageUri);
-          const extractedText = recognized.join('\n').trim();
-          if (extractedText) {
-            setText(extractedText);
-            return;
-          }
-        } catch (cause: unknown) {
-          nativeFailure = cause instanceof Error ? cause.message : String(cause);
-        }
-      }
-
       await assertInternetAvailable();
-      if (!(await getProviderKey('ocr'))?.trim()) {
-        throw new Error(
-          `${nativeFailure ? `${nativeFailure} ` : ''}Add your free OCR.space API key in Settings to use online OCR.`,
-        );
-      }
       const confirmed = await confirmExternalUpload(
         'Use online OCR?',
         'This image will be uploaded to OCR.space for text recognition. Continue only if you agree to share this image with that service.',
@@ -67,8 +55,7 @@ export default function Ocr() {
       setText(extractedText);
       if (!extractedText) setError('No text found. Try a sharper, well-lit photo.');
     } catch (cause: unknown) {
-      const message = cause instanceof Error ? cause.message : String(cause);
-      setError(nativeFailure && !message.includes(nativeFailure) ? `${nativeFailure}\n${message}` : message);
+      setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setBusy(false);
     }
@@ -95,6 +82,9 @@ export default function Ocr() {
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 48, gap: 14 }}>
         <ScreenHeader title="Image to text" onBack={() => router.back()} />
+        <Text style={{ fontFamily: font.medium, color: t.muted, lineHeight: 21 }}>
+          OCR.space reads the image online. Add a free API key in Settings. The image is uploaded only after you confirm.
+        </Text>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <PressableScale style={[styles.btn, { flex: 1 }]} onPress={() => run(true)}><Text style={styles.bt}>Camera</Text></PressableScale>
           <PressableScale style={[styles.btn, { flex: 1, backgroundColor: t.card, borderWidth: 1, borderColor: t.line }]} onPress={() => run(false)}>
@@ -104,6 +94,11 @@ export default function Ocr() {
         {uri && <Image source={{ uri }} style={styles.img} resizeMode="contain" />}
         {busy && <ActivityIndicator color={palette.teal} />}
         {!!error && <Text style={{ fontFamily: font.medium, color: t.muted, lineHeight: 22 }}>{error}</Text>}
+        {needsApiKey && (
+          <PressableScale onPress={() => router.push('/(tabs)/settings')}>
+            <Text style={{ color: palette.teal, fontFamily: font.bold }}>Open Settings to add the API key</Text>
+          </PressableScale>
+        )}
         {!!text && (
           <>
             <View style={[styles.box, { backgroundColor: t.card, borderColor: t.line }]}>
