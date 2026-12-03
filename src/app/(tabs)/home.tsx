@@ -28,8 +28,8 @@ export default function Home() {
 
   const actions: HomeAction[] = [
     { title: 'Images to PDF', sub: 'Camera or gallery', icon: 'images-outline', color: palette.blue, go: () => router.push('/scan') },
-    { title: 'Word to PDF', sub: '.docx files', icon: 'document-text-outline', color: palette.teal, go: () => router.push({ pathname: '/office', params: { kind: 'word' } }) },
-    { title: 'PowerPoint to PDF', sub: '.pptx files', icon: 'easel-outline', color: palette.amber, go: () => router.push({ pathname: '/office', params: { kind: 'ppt' } }) },
+    { title: 'Word to PDF', sub: '.doc and .docx files', icon: 'document-text-outline', color: palette.teal, go: () => router.push({ pathname: '/office', params: { kind: 'word' } }) },
+    { title: 'PowerPoint to PDF', sub: '.ppt and .pptx files', icon: 'easel-outline', color: palette.amber, go: () => router.push({ pathname: '/office', params: { kind: 'ppt' } }) },
     { title: 'Excel to PDF', sub: '.xlsx, .xls, .csv', icon: 'grid-outline', color: palette.violet, go: () => router.push({ pathname: '/office', params: { kind: 'excel' } }) },
     { title: 'Image to text', sub: 'Select and copy text', icon: 'scan-outline', color: palette.teal, go: () => router.push('/ocr') },
   ];
