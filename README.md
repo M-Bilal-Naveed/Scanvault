@@ -1,147 +1,76 @@
-# ScanVault
+::: {align="center"}
+\# ScanVault \*\*Your documents. Your images. One simple workspace.\*\*
+Convert Word, PowerPoint, Excel, and images to PDF. Extract text from
+images or directly from your camera.
+:::
 
-**ScanVault** is a document and image utility app designed to make
-everyday file conversion and text extraction simple. Convert office
-documents and images into PDFs, and extract text from existing images or
-pictures captured with your camera.
+\-\-- \## Overview ScanVault is a document and image utility app that
+brings everyday conversion and text-extraction tools together in one
+place. Whether you need to turn an office document into a PDF, combine
+images into a single PDF, or extract text from a picture, ScanVault
+makes the process straightforward. \## Features \| Feature \|
+Description \| \|\-\--\|\-\--\| \| \*\*Word to PDF\*\* \| Convert Word
+documents (\`.doc\`, \`.docx\`) into PDF files. \| \| \*\*PowerPoint to
+PDF\*\* \| Convert presentations (\`.ppt\`, \`.pptx\`) into PDF files.
+\| \| \*\*Excel to PDF\*\* \| Convert spreadsheets (\`.xls\`, \`.xlsx\`)
+into PDF files. \| \| \*\*Image to PDF\*\* \| Convert an individual
+image into a PDF. \| \| \*\*Multiple Images to PDF\*\* \| Combine
+multiple images into one PDF document. \| \| \*\*Image to Text (OCR)\*\*
+\| Extract text from an image. \| \| \*\*Camera to Text\*\* \| Capture
+an image with your device camera and extract its text. \| \| \*\*Light
+and Dark Themes\*\* \| Switch between light and dark appearances for a
+comfortable viewing experience. \| \-\-- \## Screenshots The screenshots
+below show ScanVault in both available themes. Each preview is displayed
+at a consistent width to keep the gallery aligned. \### Dark Mode
 
-------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------
+                                                                **Home**                                                                                                                              **Tools**                                                                                                                              **Library**                                                                                                                              **Settings**
+   ![ScanVault home screen in dark mode](https://github.com/user-attachments/assets/7aa7d70b-96d3-43ba-9b39-286c21efbe69){width="170"}   ![ScanVault tools screen in dark mode](https://github.com/user-attachments/assets/8bb31372-ca59-40c9-a39e-2d4b1b3e3f8c){width="170"}   ![ScanVault library screen in dark mode](https://github.com/user-attachments/assets/478ccfa7-c444-45d3-9b17-10f15445862e){width="170"}   ![ScanVault settings screen in dark mode](https://github.com/user-attachments/assets/3fd75462-ce24-4d92-9f0a-17faff86282a){width="170"}
+  ------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------
 
-## Features
+\### Light Mode
 
-### Document to PDF
+  -------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------
+                                                                 **Home**                                                                                                                              **Tools**                                                                                                                               **Library**                                                                                                                               **Settings**
+   ![ScanVault home screen in light mode](https://github.com/user-attachments/assets/6886eb1f-7240-4cf0-a0ae-8834bbe878db){width="170"}   ![ScanVault tools screen in light mode](https://github.com/user-attachments/assets/8fba27d9-6666-4921-b80b-fe06889832b){width="170"}   ![ScanVault library screen in light mode](https://github.com/user-attachments/assets/0d5456ea-d692-4aae-be4e-c51995f9b637){width="170"}   ![ScanVault settings screen in light mode](https://github.com/user-attachments/assets/f492eefd-8518-4281-a27a-bffa3d7e4f27){width="170"}
+  -------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------
 
-Convert common Microsoft Office documents into PDF files:
+\-\-- \## Getting Started \### Clone the repository \`\`\`bash git clone
+cd \`\`\` \### Install dependencies and run Add the installation and
+development commands for the framework used by this project. For
+example, if the project uses Expo, include the appropriate
+package-install and Expo start commands here. \-\-- \## How to Use 1.
+Open ScanVault. 2. Select the tool you want to use. 3. Choose a document
+or image, or open the camera for a new picture. 4. Follow the on-screen
+instructions to complete the conversion or text extraction. 5. Review
+the result and use the available save or share options. \-\-- \##
+Supported Formats \| Operation \| Input \| \|\-\--\|\-\--\| \| Word to
+PDF \| \`.doc\`, \`.docx\` \| \| PowerPoint to PDF \| \`.ppt\`,
+\`.pptx\` \| \| Excel to PDF \| \`.xls\`, \`.xlsx\` \| \| Image to PDF
+\| JPG, JPEG, PNG and other formats supported by the app \| \| Multiple
+Images to PDF \| Multiple supported image files \| \| Image to Text \|
+Supported image files \| \| Camera to Text \| Images captured with the
+device camera \| \*Supported formats may vary depending on the
+conversion and OCR libraries integrated into the app.\* \-\-- \##
+Technology Stack Add the technologies, frameworks, libraries, and
+services used to build ScanVault. - \*\*Framework:\*\* Add framework -
+\*\*Language:\*\* Add programming language - \*\*Document
+conversion:\*\* Add library or service - \*\*OCR / text recognition:\*\*
+Add library or service \-\-- \## Project Structure Add a brief overview
+of the main project folders and important files here. This helps
+contributors understand where the app\'s screens, components, assets,
+and utilities are located. \-\-- \## Roadmap - \[ \] Expand document and
+image format support. - \[ \] Continue improving PDF conversion
+quality. - \[ \] Improve OCR accuracy and text recognition. - \[ \] Add
+usability improvements based on user feedback. \-\-- \## Contributing
+Contributions, suggestions, and bug reports are welcome. 1. Fork the
+repository. 2. Create a branch for your changes. 3. Make and test your
+updates. 4. Open a pull request with a clear explanation of the changes.
+\-\-- \## License Add your chosen license here and include the
+corresponding \`LICENSE\` file in the repository. If you have not
+selected a license, do not imply that the project is open source or
+available for reuse. \-\--
 
--   **Word** --- `.doc`, `.docx`
--   **PowerPoint** --- `.ppt`, `.pptx`
--   **Excel** --- `.xls`, `.xlsx`
-
-### Images to PDF
-
--   Convert a single image into a PDF.
--   Combine multiple images into one PDF document.
-
-### Image to Text (OCR)
-
--   Extract readable text from an existing image.
--   Capture a picture with your camera and extract its text.
-
-### Light and Dark Themes
-
-ScanVault includes both light and dark interface themes, giving users a
-comfortable viewing experience in different lighting conditions.
-
-------------------------------------------------------------------------
-
-## Screenshots
-
-The screenshots below are organized by theme. Place the eight app
-screenshots in the `screenshots/` directory using the filenames shown in
-the tables, or update the image paths to match your filenames.
-
-### Light Mode
-
-  -----------------------------------------------------------------------------------------------------------------------
-            Screen 1                      Screen 2                      Screen 3                      Screen 4
-  ----------------------------- ----------------------------- ----------------------------- -----------------------------
-       ![Light mode screen           ![Light mode screen           ![Light mode screen           ![Light mode screen
-   1](screenshots/light-1.png)   2](screenshots/light-2.png)   3](screenshots/light-3.png)   4](screenshots/light-4.png)
-
-  -----------------------------------------------------------------------------------------------------------------------
-
-### Dark Mode
-
-  -------------------------------------------------------------------------------------------------------------------
-            Screen 1                     Screen 2                     Screen 3                     Screen 4
-  ---------------------------- ---------------------------- ---------------------------- ----------------------------
-       ![Dark mode screen           ![Dark mode screen           ![Dark mode screen           ![Dark mode screen
-   1](screenshots/dark-1.png)   2](screenshots/dark-2.png)   3](screenshots/dark-3.png)   4](screenshots/dark-4.png)
-
-  -------------------------------------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## Getting Started
-
-Clone the repository:
-
-``` bash
-git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_PROJECT_DIRECTORY>
-```
-
-Follow the setup and run instructions for the technologies used in this
-project.
-
-> **Note:** Add your actual installation commands here (for example,
-> dependency installation and the development start command) so
-> contributors can run ScanVault locally.
-
-------------------------------------------------------------------------
-
-## Usage
-
-1.  Open ScanVault.
-2.  Choose the conversion or text-extraction feature you need.
-3.  Select a document or image, or use the camera where applicable.
-4.  Follow the on-screen steps to process the file or extract its text.
-5.  Review and save or share the resulting PDF or extracted text,
-    according to the options available in the app.
-
-------------------------------------------------------------------------
-
-## Supported Input Types
-
-  Task                   Input formats
-  ---------------------- ---------------------------------------------
-  Word to PDF            DOC, DOCX
-  PowerPoint to PDF      PPT, PPTX
-  Excel to PDF           XLS, XLSX
-  Image to PDF           Common image formats such as JPG, JPEG, PNG
-  Image to text          Image files
-  Camera image to text   Picture captured using the device camera
-
-*Actual format support can depend on the conversion and OCR
-implementation used in the app.*
-
-------------------------------------------------------------------------
-
-## Tech Stack
-
-Add the frameworks, libraries, and services used by ScanVault here.
-
-------------------------------------------------------------------------
-
-## Project Structure
-
-Add a brief overview of the main folders and important files here once
-the project structure is finalized.
-
-------------------------------------------------------------------------
-
-## Roadmap
-
--   [ ] Add more supported document and image formats, where applicable.
--   [ ] Improve the document conversion and OCR experience.
--   [ ] Add additional quality-of-life improvements based on user
-    feedback.
-
-------------------------------------------------------------------------
-
-## Contributing
-
-Contributions, suggestions, and bug reports are welcome. If you would
-like to contribute:
-
-1.  Fork the repository.
-2.  Create a feature branch.
-3.  Make your changes.
-4.  Open a pull request with a clear description of the changes.
-
-------------------------------------------------------------------------
-
-## License
-
-Add the license for this project here (for example, MIT). Until a
-license is specified, all rights are reserved by the project owner.
+::: {align="center"}
+\*\*ScanVault --- Simple tools for your documents and images.\*\*
+:::
