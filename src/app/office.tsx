@@ -48,7 +48,15 @@ export default function Office() {
       await assertInternetAvailable();
       const apiKey = await getProviderKey('office');
       if (!apiKey?.trim()) {
-        throw new Error('Add your free CloudConvert API key in Settings before converting files.');
+        Alert.alert(
+          'CloudConvert key required',
+          'Add your own free CloudConvert API key in Settings to convert Office files. A shared key cannot be safely included in the app.',
+          [
+            { text: 'Not now', style: 'cancel' },
+            { text: 'Open Settings', onPress: () => router.push('/(tabs)/settings') },
+          ],
+        );
+        return;
       }
       const confirmed = await confirmExternalUpload(
         'Upload document for conversion?',
@@ -102,7 +110,7 @@ export default function Office() {
           </View>
         )}
         <Text style={{ fontFamily: font.medium, color: t.muted, lineHeight: 21, marginTop: 8 }}>
-          Conversion uses CloudConvert. The selected file is uploaded only after you confirm. Its free plan is limited; see Settings for API key setup.
+          Conversion uses CloudConvert and requires your own API key. The selected file is uploaded only after you confirm.
         </Text>
       </ScrollView>
     </SafeAreaView>

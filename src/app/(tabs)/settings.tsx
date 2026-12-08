@@ -31,8 +31,8 @@ const THEME_OPTIONS: { mode: ThemeMode; label: string; icon: IconName }[] = [
 
 export default function Settings() {
   const t = useTheme();
-  const [apiKeys, setApiKeys] = useState<Record<Provider, string>>({ ocr: '', office: '' });
-  const [savedKeys, setSavedKeys] = useState<Record<Provider, boolean>>({ ocr: false, office: false });
+  const [apiKeys, setApiKeys] = useState<Record<Provider, string>>({ office: '' });
+  const [savedKeys, setSavedKeys] = useState<Record<Provider, boolean>>({ office: false });
   const [keysLoaded, setKeysLoaded] = useState(Platform.OS === 'web');
   const items = useLibrary((s) => s.items);
   const themeMode = useThemePreferences((s) => s.mode);
@@ -43,9 +43,9 @@ export default function Settings() {
     if (Platform.OS === 'web') {
       return;
     }
-    void Promise.all([getProviderKey('ocr'), getProviderKey('office')])
-      .then(([ocr, office]) => {
-        setSavedKeys({ ocr: !!ocr, office: !!office });
+    void getProviderKey('office')
+      .then((office) => {
+        setSavedKeys({ office: !!office });
         setKeysLoaded(true);
       })
       .catch((error: unknown) => {
@@ -143,24 +143,11 @@ export default function Settings() {
           ) : (
             <>
               {([
-                { provider: 'ocr', label: 'OCR.space', help: 'Free OCR API key' },
                 { provider: 'office', label: 'CloudConvert', help: 'Free API key with task.read and task.write scopes' },
               ] as const).map(({ provider, label, help }) => (
                 <View key={provider} style={styles.apiKeySection}>
                   <Text style={{ fontFamily: font.bold, color: t.text }}>{label}</Text>
                   <Text style={{ fontFamily: font.medium, color: t.muted, fontSize: 13 }}>{help}</Text>
-                  {provider === 'ocr' && (
-                    <PressableScale
-                      accessibilityRole="link"
-                      onPress={() => {
-                        void Linking.openURL('https://ocr.space/ocrapi/freekey').catch((error: unknown) => {
-                          Alert.alert('Could not open OCR.space', error instanceof Error ? error.message : String(error));
-                        });
-                      }}
-                    >
-                      <Text style={{ color: palette.teal, fontFamily: font.bold }}>Get a free OCR.space API key</Text>
-                    </PressableScale>
-                  )}
                   {provider === 'office' && (
                     <PressableScale
                       accessibilityRole="link"
@@ -208,14 +195,14 @@ export default function Settings() {
                 </View>
               ))}
               <Text style={{ fontFamily: font.medium, color: t.muted, lineHeight: 20 }}>
-                Files are uploaded to the selected provider only after confirmation. Create free API keys at ocr.space and cloudconvert.com. Keys are encrypted on-device, but are used directly by this app.
+                Office files are uploaded to CloudConvert only after confirmation. Create your own free API key at cloudconvert.com. The key is encrypted on this device and used directly by the app.
               </Text>
             </>
           )}
         </View>
         <View style={[styles.note, { borderColor: t.line }]}>
           <Ionicons name="lock-closed" size={18} color={palette.teal} />
-          <Text style={{ flex: 1, fontFamily: font.medium, color: t.muted, lineHeight: 21 }}>Scanning and PDF creation stay on your device. Image-to-text and Office conversion send files to their selected provider only after confirmation.</Text>
+          <Text style={{ flex: 1, fontFamily: font.medium, color: t.muted, lineHeight: 21 }}>Scanning, PDF creation, and image-to-text stay on your device. Office files are sent to CloudConvert only after confirmation.</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
