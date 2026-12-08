@@ -1,17 +1,18 @@
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
-export type Provider = 'ocr' | 'office';
+export type Provider = "office";
 
 const KEY_NAMES: Record<Provider, string> = {
-  ocr: 'scanvault.ocr-space-api-key',
-  office: 'scanvault.cloudconvert-api-key',
+  office: "scanvault.cloudconvert-api-key",
 };
 
 async function getSecureStore() {
-  if (Platform.OS === 'web') {
-    throw new Error('Secure API key storage is available in the iOS and Android app.');
+  if (Platform.OS === "web") {
+    throw new Error(
+      "Secure API key storage is available in the iOS and Android app.",
+    );
   }
-  return import('expo-secure-store');
+  return import("expo-secure-store");
 }
 
 export async function getProviderKey(provider: Provider) {
